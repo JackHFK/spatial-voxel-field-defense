@@ -26,9 +26,16 @@ signing.properties
 .env
 .env.*
 
-# Local outputs, debug captures & scratch artifacts
+# Generated outputs: publish only the final artwork (icon, poster & 2560x1440 screenshots)
+/output/*
+!/output/artwork/
+/output/artwork/*
+!/output/artwork/voxel-field-defense-icon.png
+!/output/artwork/voxel-field-defense-poster.jpg
+!/output/artwork/screenshots/
+
+# Debug captures & scratch artifacts
 debug/
-output/
 .scratch/
 __pycache__/
 *.pyc

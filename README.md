@@ -1,102 +1,98 @@
-# 格点阵地 · Voxel Field Defense (PICO Spatial)
+# Voxel Field Defense
 
-一款面向 **PICO Space OS / PICO Spatial SDK 6.3.4** 打造的原生混合现实（MR）3D 体素桌面放置塔防游戏。
+[简体中文](README.zh-CN.md) | English
 
-游戏将一块 **200 × 50 × 100** 的实时体素沙盘自然立于空间桌面之上：点击启动后沙盘以物理缓动平铺展开，中央三段式体素炮塔自动迎击来自四方的战术敌群；支持**三段垂直拆解工坊**、**50 张肉鸽波间构筑卡牌**、**12 件跨轮回全局遗物**、**每日无尽增量试炼**、**双层长线轮回（纪元跃迁 / 奇点重构）**，以及**桌角微缩伴随挂机**。
+![Voxel Field Defense poster](output/artwork/voxel-field-defense-poster.jpg)
 
----
+**Voxel Field Defense** is a mixed-reality tabletop idle tower defense game built for PICO. A procedural 200 × 50 × 100 voxel diorama rises on your physical desk, unfolding smoothly from an upright map into a live 3D battlefield where a modular three-tier voxel tower intercepts waves of tactical enemies through roguelike builds, hardware disassembly, collectible relics, and long-term prestige cycles.
 
-## 核心特性
+## Gameplay
 
-- **原生 90 Hz 体素引擎与 3D 特效**
-  - 实时 16³ 分块网格更新（`Field.kt` / `ChunkMeshes.kt`），全流程 ECS `System.update` 驱动，零主线程阻塞。
-  - 池化零 GC 3D 霓虹战斗特效（`SpatialProps.kt`）：炮口闪焰、三元素光束与链雷、扩散冲击波环、暴击星芒柱、大招双环冲天光柱、首领蓄力脉冲红环与平滑延迟扣血 3D 头顶血条。
-- **纯空间化 UI（100% PICO SpatialUI，零 Material3）**
-  - 紧致贴底前缘底座与 18 项展开战术盘，支持自由钉选 0~3 项前排快捷槽。
-  - 交互全量适配 PICO 原生眼动高光（`spatialHoverEffect`）与点击弹簧回弹，所有胶囊/图标按钮保持固定尺寸防跳动。
-  - 内置 6 步渐进式空间教程清单与一键永久跳过。
-- **肉鸽构筑与长线放置养成**
-  - **50 张独立肉鸽卡牌**（44 张普通/稀有/史诗/高风险契约 + 6 张金色跨段超频），战斗左下角实时展示已获构筑状态图标，点击可展开全量构筑总览弹窗。
-  - **12 种战术敌怪与 4 大战区首领**（含护盾、滑行冲刺、裂变母体、远程激光及首领双极性切换），配有空间图鉴与克制指引。
-  - **离线巡逻与 3D 玻璃收集箱**：完整覆盖冷启动与头显息屏热唤醒离线结算、15 秒自动存档与切后台同步落盘。
+1. Start from the upright spatial map: switch arenas and world tiers, inspect the enemy bestiary, grow the skill constellation, or browse your global relic vault.
+2. Unfold the tabletop diorama into live 3D combat. Upgrade your tower on the front-rim command rail, expand the 18-item tactical deck, and pin 0–3 favorite upgrades for rapid access.
+3. Between waves, draft from a 50-card roguelike pool (ballistics, elemental mastery, barrier defense, Nova Pulse ultimates, economy, high-risk pacts, and 6 golden cross-segment evolutions). Tap the compact bottom-left buff strip at any time to inspect your full build.
+4. Tap the central tower or enter the Workshop to vertically disassemble the tower into Top (Fire / Ice / Arc floating voxel cores), Mid (turret core), Base (barrier & stasis field), and Corner (3D glass parts hopper) segments for 24 permanent hardware upgrades and 12 visible 3D add-ons.
+5. Counter 12 tactical enemy types and 4 biome bosses with elemental swaps, stasis traps, and manual or auto-cast Nova Pulse interrupts.
+6. Shrink the diorama to Desk Ambient mode or go offline to accumulate parts in the 3D glass hopper, push Daily Endless trials for incremental relic shards, and ascend through dual-layer prestige (Epoch Ascend and Singularity) for higher battle speeds and warp wave skips. Progress is saved locally on the device.
 
----
+## Screenshots
 
-## 技术栈与构建要求
+| Live 3D Combat & Neon VFX | 50-Card Spatial Roguelike Draft |
+| --- | --- |
+| ![Live 3D Combat](output/artwork/screenshots/01-battle-vfx.jpg) | ![Spatial Roguelike Draft](output/artwork/screenshots/02-roguelike-draft.jpg) |
 
-| 项目 | 配置 |
-|---|---|
-| Platform | PICO Spatial SDK `6.3.4` (`com.pico.spatial:bom:6.3.4`) |
-| Application ID | `com.voxelfield.defense` |
-| Gradle Wrapper | `8.13` |
-| Android Gradle Plugin | `8.13.2` |
-| Kotlin | `2.1.20` (Compose Compiler Plugin) |
-| compileSdk / targetSdk / minSdk | `35` / `35` / `35` |
-| ABI | `arm64-v8a` |
-| Java / Kotlin Target | JDK 11（云端兼容 JDK 17 构建） |
+| Full Roguelike Build Overview | 3D Exploded Tower Workshop |
+| --- | --- |
+| ![Build Overview](output/artwork/screenshots/03-draft-summary.jpg) | ![3D Exploded Workshop](output/artwork/screenshots/04-exploded-workshop.jpg) |
 
-> 本工程遵循 [PICO Vibe Lab Android Spatial 提交规范](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/)：
-> - 仓库根目录即为 Android Gradle 工程根目录，仅包含单一 `:app` Application module。
-> - 全部依赖均来自公开 Maven 仓库（`google()`、`mavenCentral()`、`gradlePluginPortal()`、`https://artifact.bytedance.com/repository/Volcengine`）。
-> - `gradle.properties` 不写死 `org.gradle.java.home`；`release` 构建不内置签名配置，由 PICO Vibe Lab 平台统一签名。
+| Spatial Skill Constellation | Global Relic Vault |
+| --- | --- |
+| ![Skill Constellation](output/artwork/screenshots/05-skill-tree.jpg) | ![Global Relic Vault](output/artwork/screenshots/06-relic-vault.jpg) |
 
----
+## Development and Technology
 
-## 本地构建与测试
+The project was developed through Vibe Coding using Antigravity with PICO Spatial SDK and `pico-cli`.
 
-### 前置环境
-- **JDK 17 或 JDK 21**（若本机默认 JDK 为 24+，构建时通过环境变量指定 `JAVA_HOME`，请勿写入 `gradle.properties`）
-- **Android SDK**（API 35）
+Development used `pico-cli` to manage connected headsets and emulators, install and launch APKs, exercise semantic UI actions, capture native 2560 × 1440 Spatial screenshots, and inspect runtime logs. Development references include the [PICO developer resources](https://developer-cn.picoxr.com/resources/).
 
-### 常用命令
+| Area | Technology |
+| --- | --- |
+| Application | Android, Kotlin 2.1.20 |
+| Spatial runtime | PICO Spatial SDK 6.3.4 (`com.pico.spatial:bom:6.3.4`) |
+| UI | PICO SpatialUI, Jetpack Compose (zero Material3) |
+| 3D scenes | Procedural 200 × 50 × 100 chunked voxel engine (`RawMesh`), PBR emissive 3D VFX pools |
+| Input | Eye-tracking hover highlight (`spatialHoverEffect`), direct 3D entity tap, spatial panels |
+| Testing | JUnit (19 unit tests covering combat, 50-card draft, offline earnings & persistence) |
+| Development tools | pico-cli |
+| Build | Gradle 8.13, Android Gradle Plugin 8.13.2 |
+
+The main game runs inside a transparent 1400 × 760 dp Planar `WindowContainer` with explicit 1200 dp spatial depth and a secondary standalone volumetric Desk Ambient container.
+
+## Models and Artwork
+
+All battlefield terrain, the 3-tier modular tower, floating elemental cores, twin barrels, orbiting drones, 12 tactical enemies, bosses, and flying debris are generated procedurally in Kotlin (`Field.kt` and `ChunkMeshes.kt`) across 364 dynamic 16³ voxel chunks at 90 Hz.
+
+Diegetic 3D diorama props (slate-and-brass plinth frame, directional threat LEDs, corner 3D glass parts hopper with stackable golden cubes, smooth-draining 3D overhead enemy HP bars, and pooled neon beams, muzzle flashes, shockwave rings, and Nova Pulse energy pillars) are rendered natively via `SpatialProps.kt`.
+
+The launcher icon, 16:9 poster, and store screenshots are in [`output/artwork`](output/artwork/).
+
+## Build and Run
+
+Install JDK 17 (or JDK 21) and Android SDK Platform 35, and set `ANDROID_HOME` to the SDK directory. Build Release from the repository root:
 
 ```bash
-# 运行全部 JVM 单元测试（19 项核心数值、肉鸽、离线收益与体素引擎测试）
-./gradlew :app:testDebugUnitTest
-
-# 构建 Debug APK（含开发调试预设切换条）
-./gradlew :app:assembleDebug
-
-# 构建 Release APK（PICO Vibe Lab 终验命令：产出唯一 release APK，自动关闭调试预设）
 ./gradlew assembleRelease
 ```
 
-Release 产物输出路径：`app/build/outputs/apk/release/app-release-unsigned.apk`
+The output is `app/build/outputs/apk/release/app-release-unsigned.apk`. Submit the GitHub repository URL and the full 40-character commit ID from `git rev-parse HEAD` to PICO Vibe Lab; the platform signs the APK.
 
----
+Run local tests and build Debug:
 
-## 目录结构
-
-```text
-.
-├── app/
-│   ├── build.gradle.kts                 # 应用构建脚本（arm64-v8a，纯 SpatialUI）
-│   ├── proguard-rules.pro
-│   └── src/
-│       ├── main/
-│       │   ├── AndroidManifest.xml      # Spatial WindowContainer 配置（1400×760 dp）
-│       │   ├── java/com/voxelfield/defense/
-│       │   │   ├── Main.kt              # SpatialAppScope 窗口容器入口
-│       │   │   ├── platform/            # SpatialApplication / LaunchActivity（生命周期落盘与热唤醒结算）
-│       │   │   ├── game/                # Field / ChunkMeshes / SpatialProps / GameScene / GameMeta / SpatialMotion
-│       │   │   └── content/             # SpatialUI 面板（首页、战斗、工坊、肉鸽、遗物、图鉴、轮回）
-│       │   └── res/                     # 定制体素塔图标、3D 空间图标与透明主题
-│       └── test/
-│           └── java/com/voxelfield/defense/
-│               └── GameLogicUnitTest.kt # 核心逻辑与持久化安全单元测试
-├── gradle/
-│   ├── libs.versions.toml               # 统一依赖版本目录
-│   └── wrapper/                         # Gradle 8.13 Wrapper
-├── build.gradle.kts
-├── settings.gradle.kts                  # 仅使用公开 Maven 源
-├── gradle.properties
-├── gradlew / gradlew.bat
-├── LICENSE                              # MIT License
-└── README.md
+```bash
+./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain
 ```
 
----
+Install and set up `pico-cli`, then install and launch the Debug APK:
+
+```bash
+npm install -g @picoxr/pico-cli && pico-cli setup
+pico-cli app install app/build/outputs/apk/debug/app-debug.apk
+pico-cli app launch com.voxelfield.defense --activity .platform.LaunchActivity
+```
+
+## Layout
+
+```text
+app/src/main/java/com/voxelfield/defense/
+  Main.kt        SpatialAppScope containers (Home & AmbientDesk)
+  platform/      Application lifecycle persistence, warm-resume offline accrual & LaunchActivity
+  game/          Chunked voxel engine, battle simulation, 50-card draft, meta saves, 3D VFX & motion
+  content/       Pure PICO SpatialUI panels (Home, Battle, Workshop, Draft, Tree, Relics, Bestiary)
+app/src/main/res/            Android resources, custom voxel tower icon & 3D spatial icon layer
+app/src/test/                JVM unit tests
+output/artwork/              Public game icon, 2560x1440 poster & 2560x1440 screenshots
+```
 
 ## License
 
-本项目基于 [MIT License](LICENSE) 开源。
+This project is licensed under the [MIT License](LICENSE).
